@@ -73,7 +73,7 @@ fetch('veri.json?'+Date.now()).then(r=>r.json()).then(v=>{V=v;res.width=v.gen;re
 function bul(){const q=document.getElementById('q').value.trim().replace(/^@/,'').toLowerCase(),o=document.getElementById('sonuc');if(!q)return;
   const a=V.arsalar.find(a=>a.ad&&a.ad.toLowerCase()===q)||V.arsalar.find(a=>a.ad&&a.ad.toLowerCase().includes(q));
   document.querySelectorAll('.pim.sec').forEach(x=>x.classList.remove('sec'));
-  if(a){pimler[a.no].classList.add('sec');git(a.x,a.y,Math.max(1.2,sahne.clientWidth/V.gen*3));o.textContent=`@${a.ad} — ${a.no}. hane. Hoş geldin komşu!`}
+  if(a){pimler[a.no].classList.add('sec');git(a.x,a.y,Math.max(.9,sahne.clientWidth/V.gen*4));o.textContent=`@${a.ad} — ${a.no}. hane. Hoş geldin komşu!`}
   else if(V.kurucular.some(k=>k.toLowerCase()===q))o.textContent=`@${q} köyün kurucularından (kervan yolcusu). Ev için yoruma 🏠 yaz.`;
   else o.textContent='Bu adla bir ev yok. Instagram\'da @kervana.katil videosunun altına 🏠 yaz, bir sonraki videoda evin yapılsın.'}
 document.getElementById('bul').onclick=bul;document.getElementById('q').onkeydown=e=>{if(e.key==='Enter')bul()};
@@ -81,7 +81,7 @@ let surukle=null;sahne.onpointerdown=e=>{surukle={x:e.clientX-tx,y:e.clientY-ty}
 sahne.onpointermove=e=>{if(!surukle)return;tx=e.clientX-surukle.x;ty=e.clientY-surukle.y;sinirla();uygula()};
 sahne.onpointerup=()=>{surukle=null;sahne.style.cursor='grab'};
 sahne.onwheel=e=>{e.preventDefault();const r=sahne.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,min=sahne.clientWidth/V.gen;
-  const yeni=Math.min(2.5,Math.max(min,olc*(e.deltaY<0?1.15:1/1.15)));tx=mx-(mx-tx)*yeni/olc;ty=my-(my-ty)*yeni/olc;olc=yeni;sinirla();uygula()};
+  const yeni=Math.min(1.6,Math.max(min,olc*(e.deltaY<0?1.15:1/1.15)));tx=mx-(mx-tx)*yeni/olc;ty=my-(my-ty)*yeni/olc;olc=yeni;sinirla();uygula()};
 window.onresize=()=>V&&sigdir();
 </script>
 </body>

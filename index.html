@@ -1,3 +1,88 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KERVAN · Bebek Köyü</title>
-<style>body{font-family:Georgia,serif;margin:0;background:#1d1610;color:#f5ecd6;text-align:center}h1{margin-top:80px}a{color:#e8b04a}</style></head><body>
-<h1>KERVAN · Bebek Köyü</h1><p>Köy kuruluyor. Yakında: evini bul.</p><p><a href="gizlilik.html">Gizlilik</a> · <a href="kosullar.html">Koşullar</a></p></body></html>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KERVAN · Bebek Köyü — evini bul</title>
+<meta name="description" content="Boğaz'da, Bebek koyunda izleyicilerin kurduğu köy. Yorumda 🏠 yaz, adına bir ev yapılsın.">
+<style>
+  :root{--krem:#f5ecd6;--kahve:#2a1d12;--altin:#e8b04a;--kirmizi:#b23a2a}
+  *{box-sizing:border-box}
+  body{margin:0;background:#15100b;color:var(--krem);font-family:Georgia,"Times New Roman",serif}
+  header{padding:18px 20px 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header img{width:46px;height:46px;border-radius:50%}
+  h1{font-size:22px;margin:0;letter-spacing:.5px}
+  h1 small{display:block;font-size:13px;color:#cbb98f;font-weight:normal;margin-top:2px}
+  .ara{margin-left:auto;display:flex;gap:8px}
+  .ara input{background:#231a11;border:1px solid #5a4630;color:var(--krem);padding:10px 12px;border-radius:8px;font-size:15px;width:220px;font-family:inherit}
+  .ara button{background:var(--altin);color:var(--kahve);border:0;border-radius:8px;padding:10px 14px;font-weight:bold;cursor:pointer;font-family:inherit}
+  #sonuc{padding:0 20px;min-height:22px;color:var(--altin);font-size:15px}
+  .sahne{position:relative;overflow:hidden;margin:8px 12px;border-radius:12px;background:#000;touch-action:none;cursor:grab}
+  .ic{position:absolute;left:0;top:0;transform-origin:0 0}
+  .ic img{display:block;user-select:none;-webkit-user-drag:none}
+  .pim{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer}
+  .pim .n{display:block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px #000;margin:0 auto}
+  .pim.ev .n{background:var(--kirmizi)}
+  .pim.bos .n{background:rgba(255,255,255,.35);width:9px;height:9px;border-width:1.5px}
+  .pim .lv{display:none;white-space:nowrap;background:var(--krem);color:var(--kahve);font-size:13px;padding:3px 8px;border-radius:6px;border:2px solid var(--kahve);margin-bottom:4px;font-weight:bold}
+  .pim:hover .lv,.pim.sec .lv{display:block}
+  .pim.sec .n{background:var(--altin);transform:scale(1.6)}
+  .bilgi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:8px 12px 30px}
+  .kart{background:#221810;border:1px solid #4a3826;border-radius:12px;padding:14px 16px}
+  .kart h2{font-size:16px;margin:0 0 8px;color:var(--altin)}
+  .kart p{margin:6px 0;line-height:1.5;font-size:15px}
+  .sayi{font-size:34px;color:var(--altin);font-weight:bold}
+  .kurucu{max-height:160px;overflow:auto;font-size:13px;color:#cbb98f;line-height:1.6}
+  footer{padding:0 20px 30px;font-size:13px;color:#9c8a68}
+  footer a{color:#cbb98f}
+</style>
+</head>
+<body>
+<header>
+  <img src="ikon.png" alt="KERVAN">
+  <h1>Bebek Köyü <small>Boğaz · 1500'ler · izleyicilerin kurduğu köy</small></h1>
+  <div class="ara"><input id="q" placeholder="kullanıcı adın" autocomplete="off"><button id="bul">Evimi bul</button></div>
+</header>
+<div id="sonuc"></div>
+<div class="sahne" id="sahne"><div class="ic" id="ic"><img id="res" src="koy.jpg" alt="Bebek koyu kuşbakışı"></div></div>
+<div class="bilgi">
+  <div class="kart"><h2>Köy</h2><div class="sayi" id="hane">0</div><p>hane · sıradaki yapı: <b id="sira">çeşme (25 hane)</b></p></div>
+  <div class="kart"><h2>Evin olsun</h2><p>Instagram'da <b>@kervana.katil</b> videolarının altına <b>🏠</b> yaz. Bir sonraki videoda kapısında adın yazan bir ev yapılır. Ev kalıcıdır, yeri değişmez.</p><p>Rol istiyorsan: <b>rol: kadı</b> (imam, bekçi, muhtesip…). Rol köye geldiğinde en çok beğeni alan aday alır. Ödül yok, yalnız adın.</p></div>
+  <div class="kart"><h2>Roller</h2><div id="roller"><p>Henüz atanmadı. İlk rol mescitle gelir: <b>imam</b>.</p></div></div>
+  <div class="kart"><h2>Kurucular (kervan yolcuları)</h2><div class="kurucu" id="kurucu"></div></div>
+</div>
+<footer>Görüntü: KERVAN, Blender ile; arazi Copernicus DEM (© DLR e.V. 2010–2014 ve © Airbus Defence and Space GmbH 2014–2018, ESA). Yalnız herkese açık kullanıcı adları gösterilir; adını kaldırmak için videonun altına <b>🏠 çıkar</b> yaz. · <a href="gizlilik.html">Gizlilik</a> · <a href="kosullar.html">Koşullar</a></footer>
+<script>
+const ESIK=[[25,'çeşme'],[50,'mescit + imam'],[75,'fırın + değirmen'],[100,'sıbyan mektebi'],[150,'çarşı'],[200,'muhtesip'],[250,'subaşı + bekçi'],[300,'hamam'],[400,'han'],[500,'kadı']];
+const sahne=document.getElementById('sahne'),ic=document.getElementById('ic'),res=document.getElementById('res');
+let V,olc=1,tx=0,ty=0,pimler={};
+function uygula(){ic.style.transform=`translate(${tx}px,${ty}px) scale(${olc})`;for(const k in pimler){pimler[k].style.transform=`translate(-50%,-100%) scale(${1/olc})`}}
+function sigdir(){const w=sahne.clientWidth;sahne.style.height=Math.min(window.innerHeight*.72,w*V.yuk/V.gen)+'px';olc=w/V.gen;tx=0;ty=0;uygula()}
+function git(x,y,o){const w=sahne.clientWidth,h=sahne.clientHeight;olc=o;tx=w/2-x*olc;ty=h/2-y*olc;sinirla();ic.style.transition='transform .8s ease';uygula();setTimeout(()=>ic.style.transition='',850)}
+function sinirla(){const w=sahne.clientWidth,h=sahne.clientHeight,W=V.gen*olc,H=V.yuk*olc;tx=Math.min(0,Math.max(w-W,tx));ty=Math.min(0,Math.max(h-H,ty))}
+fetch('veri.json?'+Date.now()).then(r=>r.json()).then(v=>{V=v;res.width=v.gen;res.height=v.yuk;
+  document.getElementById('hane').textContent=v.hane;
+  const s=ESIK.find(e=>e[0]>v.hane);document.getElementById('sira').textContent=s?`${s[1]} (${s[0]} hane, ${s[0]-v.hane} kaldı)`:'kasaba oldu';
+  document.getElementById('kurucu').textContent=v.kurucular.map(a=>'@'+a).join(' · ');
+  const r=Object.entries(v.roller||{});if(r.length)document.getElementById('roller').innerHTML=r.map(([k,a])=>`<p><b>${k}</b>: @${a}</p>`).join('');
+  for(const a of v.arsalar){const p=document.createElement('div');p.className='pim '+(a.ad?'ev':'bos');p.style.left=a.x+'px';p.style.top=a.y+'px';
+    const lv=document.createElement('span');lv.className='lv';lv.textContent=a.ad?`@${a.ad} · ${a.no}. hane`:`${a.no}. arsa · boş`;p.append(lv);
+    const n=document.createElement('span');n.className='n';p.append(n);p.onclick=e=>{e.stopPropagation();document.querySelectorAll('.pim.sec').forEach(x=>x.classList.remove('sec'));p.classList.add('sec')};
+    ic.append(p);pimler[a.no]=p}
+  sigdir();const q=new URLSearchParams(location.search).get('ad');if(q){document.getElementById('q').value=q;bul()}});
+function bul(){const q=document.getElementById('q').value.trim().replace(/^@/,'').toLowerCase(),o=document.getElementById('sonuc');if(!q)return;
+  const a=V.arsalar.find(a=>a.ad&&a.ad.toLowerCase()===q)||V.arsalar.find(a=>a.ad&&a.ad.toLowerCase().includes(q));
+  document.querySelectorAll('.pim.sec').forEach(x=>x.classList.remove('sec'));
+  if(a){pimler[a.no].classList.add('sec');git(a.x,a.y,Math.max(1.2,sahne.clientWidth/V.gen*3));o.textContent=`@${a.ad} — ${a.no}. hane. Hoş geldin komşu!`}
+  else if(V.kurucular.some(k=>k.toLowerCase()===q))o.textContent=`@${q} köyün kurucularından (kervan yolcusu). Ev için yoruma 🏠 yaz.`;
+  else o.textContent='Bu adla bir ev yok. Instagram\'da @kervana.katil videosunun altına 🏠 yaz, bir sonraki videoda evin yapılsın.'}
+document.getElementById('bul').onclick=bul;document.getElementById('q').onkeydown=e=>{if(e.key==='Enter')bul()};
+let surukle=null;sahne.onpointerdown=e=>{surukle={x:e.clientX-tx,y:e.clientY-ty};sahne.setPointerCapture(e.pointerId);sahne.style.cursor='grabbing'};
+sahne.onpointermove=e=>{if(!surukle)return;tx=e.clientX-surukle.x;ty=e.clientY-surukle.y;sinirla();uygula()};
+sahne.onpointerup=()=>{surukle=null;sahne.style.cursor='grab'};
+sahne.onwheel=e=>{e.preventDefault();const r=sahne.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,min=sahne.clientWidth/V.gen;
+  const yeni=Math.min(2.5,Math.max(min,olc*(e.deltaY<0?1.15:1/1.15)));tx=mx-(mx-tx)*yeni/olc;ty=my-(my-ty)*yeni/olc;olc=yeni;sinirla();uygula()};
+window.onresize=()=>V&&sigdir();
+</script>
+</body>
+</html>
